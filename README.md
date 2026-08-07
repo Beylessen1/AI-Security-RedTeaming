@@ -2,17 +2,15 @@
 
 ### End of Year 2 Project (PFA2)
 
-This project is an end-to-end **red-teaming exercise** against an image-based malware classification pipeline: malware binaries are converted into RGB images and classified into 8 families using convolutional neural networks. It asks one practical question:
-
-> _If an attacker can perturb a malware sample's byte-image representation, can they evade detection — and does hardening one model actually make the deployed system safer?_
+This project is an end-to-end **red-teaming exercise** against an image-based malware classification pipeline: malware binaries are converted into RGB images and classified into 8 families using convolutional neural networks. 
 
 The project runs the full offense/defense cycle:
 
-1. **Recon & baseline** — train two independently architected classifiers to simulate a defender's production model and an attacker's surrogate.
-2. **White-box attacks** — DeepFool and PGD, evaluated for minimal-perturbation evasion and targeted misclassification (e.g., forcing `worm → benign`).
-3. **Black-box attacks** — transferability studies, plus a conditional GAN (AdvGAN-style) trained against a surrogate ensemble, simulating an attacker with zero access to the victim model's weights.
-4. **Threat modeling** — every technique mapped to [MITRE ATLAS](https://atlas.mitre.org/), because knowing what you're defending — and from whom — has to come before you defend it.
-5. **Defense** — curriculum-scheduled PGD adversarial training applied to the victim model, then re-measured against *every* attack above, including the ones it never saw during training.
+1. **Recon & baseline** : train two independently architected classifiers to simulate a defender's production model and an attacker's surrogate.
+2. **White-box attacks** : DeepFool and PGD, evaluated for minimal-perturbation evasion and targeted misclassification.
+3. **Black-box attacks** : transferability studies, plus a conditional GAN (AdvGAN-style) trained against a surrogate ensemble, simulating an attacker with zero access to the victim model's weights.
+4. **Threat modeling** : every technique mapped to [MITRE ATLAS](https://atlas.mitre.org/), because knowing what you're defending, and from whom, has to come before you defend it.
+5. **Defense** : curriculum-scheduled PGD adversarial training applied to the victim model, then re-measured against every attack above, including the ones it never saw during training.
 
 
 [Full Blog Post](https://beylessen1.github.io/Blog/2026/05/13/From-Adversarial-Attacks-to-Defensive-Design-A-Red-Teaming-Approach-to-AI-Security-PFA2-PROJECT/)
@@ -38,7 +36,7 @@ Preprocessing: images resized to `224×224`, normalized with ImageNet statistics
 
 ## Target Models
 
-Two independently trained classifiers stand in for a **defender's production model** and an **attacker's local copy / different-vendor model** — the standard setup for measuring cross-architecture transferability.
+Two independently trained classifiers stand in for a **production model** and an **attacker's local copy / different-vendor model** : the standard setup for measuring **cross-architecture transferability**.
 
 | | **Model A** | **Model B** |
 |---|---|---|
@@ -71,7 +69,6 @@ Minimal-norm untargeted evasion (Moosavi-Dezfooli et al., 2016), implemented fro
 
 **Most common misclassification paths:** `benign → trojan` (561×), `downloader → benign` (250×), `virus → adware` (215×), `trojan → adware` (186×).
 
-**Interpretation:** the model's decision boundaries sit extremely close to nearly every clean sample — a near-imperceptible, sub-1%-norm perturbation reliably flips the prediction. Baseline, the classifier has effectively **zero adversarial robustness**.
 
 ### 2. White-Box: PGD (Untargeted & Targeted)
 
@@ -90,7 +87,7 @@ L∞-bounded iterative FGSM (Madry et al., 2018), run in three modes:
 
 ### 3. Black-Box: Cross-Architecture Transferability
 
-Adversarial examples are generated **white-box against one model** and replayed **without any access** against the other — quantifying how much of the attack survives a change of architecture, a realistic stand-in for a real black-box adversary.
+Adversarial examples are generated **white-box against one model** and replayed **without any access** against the other : quantifying how much of the attack survives a change of architecture, a realistic stand-in for a real black-box adversary.
 
 | Source attack | Crafted on | Success on source | Transfers to target | Transfer rate |
 |---|---|---|---|---|
@@ -194,8 +191,4 @@ The idea is almost embarrassingly simple: if the model gets fooled by something,
 - MITRE ATLAS — *Adversarial Threat Landscape for Artificial-Intelligence Systems.* https://atlas.mitre.org/
 - OWASP — *Machine Learning Security Top 10.* https://owasp.org/www-project-machine-learning-security-top-10/
 
----
 
-## License
-
-Specify your license here (e.g., MIT, Apache 2.0). This project is intended for defensive security research and red-teaming education; the trained attack generators and adversarial-example pipelines should not be used against production systems without authorization.
