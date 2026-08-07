@@ -22,7 +22,7 @@
 
 ### Overview
 
-This project is an end-to-end **red-teaming exercise** against an image-based malware classification pipeline.
+This project is an end-to-end **AI red-teaming exercise** against an image-based malware classification pipeline.
 It asks one practical question:
 
 <h3 align="center">
