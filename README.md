@@ -25,11 +25,10 @@
 This project is an end-to-end **red-teaming exercise** against an image-based malware classification pipeline.
 It asks one practical question:
 
-<div align="center">
-
-<span style="color:red;">How vulnerable is a production ML system,</span> <span style="color:green;">and what can actually be done about it?</span>
-
-</div>
+<h3 align="center">
+  <span style="color:#4F46E5;">How vulnerable is a production ML system,</span>
+  <span style="color:#EC4899;">what can actually be done about it?</span>
+</h3>
 
 The project runs the full offense/defense cycle:
 
