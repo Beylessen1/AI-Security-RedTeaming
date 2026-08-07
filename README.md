@@ -20,7 +20,7 @@
 
 
 
-### End of Year 2 Project (PFA2)
+### Overview
 
 This project is an end-to-end **red-teaming exercise** against an image-based malware classification pipeline.
 It asks one practical question:
@@ -39,7 +39,6 @@ The project runs the full offense/defense cycle:
 5. **Defense** : curriculum-scheduled PGD adversarial training applied to the victim model, then re-measured against every attack above, including the ones it never saw during training.
 
 
-[Full Blog Post](https://beylessen1.github.io/Blog/2026/05/13/From-Adversarial-Attacks-to-Defensive-Design-A-Red-Teaming-Approach-to-AI-Security-PFA2-PROJECT/)
 
 ---
 
@@ -134,21 +133,22 @@ Generated white-box against one model, replayed black-box against the other.
 **Zero access to victim models.** Trains a conditional perturbation generator against a locally-built surrogate ensemble.
 
 **Architecture:**
+
 - U-Net style generator (encoder-decoder + class embeddings)
 - PatchGAN discriminator
 - C&W attack loss + L∞ perturbation budget + feature matching
 
-**Surrogate Ensemble:** VGG16 + ResNet18 (architecturally related to victims)
+**Surrogate Ensemble:** VGG16 (0.7) + ResNet18 (0.3)
 
-**Training:** 30 epochs, `ε=0.1`, feature loss enabled
+**Training:** 30 epochs, `ε = 0.1`, feature loss enabled
 
-| Target | Targeted ASR | Untargeted ASR |
-|---|---|---|
-| Surrogate VGG16 | 76.65% | — |
-| Model A (VGG16, related) | 79.90% | 97.33% |
-| **Model B** (ResNet-50, black-box) | 12.31% | **88.68%** |
+| Target                             | Targeted ASR | Untargeted ASR |
+| ---------------------------------- | ------------ | -------------- |
+| Surrogate VGG16                    | —            | —              |
+| Model A (VGG16, white-box)         | 0.23%        |46.49%          |
+| **Model B** (ResNet-50, black-box) | **1.99%**    | **51.83%**     |
 
-**Bottom line:** A fully black-box GAN attack, trained on surrogate data alone, **degrades victim accuracy by ~89%** without ever querying the real model.
+**Bottom line:** Training AdvGAN against a surrogate ensemble substantially improves transferability over iterative attacks. Without ever querying the target model, the attack achieves **51.83% untargeted** and **1.99% targeted** success on the black-box ResNet-50 victim, demonstrating that learned, transferable perturbations pose a realistic threat even in zero-query settings.
 
 ---
 
