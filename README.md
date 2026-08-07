@@ -1,4 +1,24 @@
+<div align="center">
+
+
 # From Adversarial Attacks to Defensive Design:  A Red Teaming Approach to AI Security
+
+**End of Year 2 Project (PFA2)**  
+**Beylessen Jendoubi & Maram Bahri**
+
+  🩷 **Read more about it on my Blog**: [From Adversarial Attacks to Defensive Design:  A Red Teaming Approach to AI Security](https://beylessen1.github.io/Blog/2026/05/13/From-Adversarial-Attacks-to-Defensive-Design-A-Red-Teaming-Approach-to-AI-Security-PFA2-PROJECT/)
+
+
+
+</div>
+
+
+
+
+
+
+
+
 
 ### End of Year 2 Project (PFA2)
 
@@ -144,7 +164,8 @@ Generated white-box against one model, replayed black-box against the other.
 - **DeepFool** (geometrically different attack)
 - **AdvGAN** (generative, black-box attack)
 
-The defense generalizes beyond what it trained on.
+**The defense generalizes beyond what it trained on.**
+
 ---
 
 
