@@ -124,7 +124,7 @@ Generated white-box against one model, replayed black-box against the other.
 | DeepFool (untargeted) | Model B → Model A | 30 samples | **20.0%** |
 | PGD targeted (`worm→benign`) | Model A → Model B | 30 samples | **3.3%** |
 
-**Key insight:** Untargeted attacks transfer moderately well. **Targeted evasion barely transfers** — good for defenders using model diversity.
+**Key insight:** Untargeted attacks transfer moderately well. Targeted evasion barely transfers.
 
 ---
 
